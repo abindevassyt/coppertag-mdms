@@ -1,0 +1,174 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: 1.5;
+    color: var(--color-text);
+    background-color: var(--color-bg);
+}
+
+a {
+    color: var(--color-primary);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.container {
+    width: 100%;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 var(--space-4);
+}
+
+.main-content {
+    padding-top: var(--space-6);
+    padding-bottom: var(--space-8);
+    min-height: calc(100vh - 140px);
+}
+
+/* Header & CSS-Only Mobile Navigation Drawer */
+.site-header {
+    background-color: var(--color-primary);
+    color: #FFFFFF;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    box-shadow: var(--shadow-sm);
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    min-height: 60px;
+    gap: var(--space-4);
+}
+
+.navbar__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: #FFFFFF;
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-decoration: none;
+}
+
+.navbar__logo {
+    display: block;
+    flex-shrink: 0;
+}
+
+.nav-drawer-checkbox {
+    display: none;
+}
+
+.nav-drawer-label {
+    display: none;
+    cursor: pointer;
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: var(--radius-sm);
+    font-size: var(--text-sm);
+    color: #FFFFFF;
+    user-select: none;
+}
+
+.navbar__links {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0;
+}
+
+.nav-link {
+    color: rgba(255, 255, 255, 0.92);
+    font-size: var(--text-sm);
+    font-weight: 500;
+}
+
+.nav-link:hover {
+    color: #FFFFFF;
+}
+
+@media (max-width: 959px) {
+    .nav-drawer-label {
+        display: inline-block;
+    }
+
+    .navbar__nav {
+        display: none;
+        width: 100%;
+        padding-bottom: var(--space-4);
+    }
+
+    .nav-drawer-checkbox:checked ~ .navbar__nav {
+        display: block;
+    }
+
+    .navbar__links {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--space-3);
+        padding-top: var(--space-2);
+        border-top: 1px solid rgba(255, 255, 255, 0.15);
+    }
+}
+
+/* Catalog Grid & Sticky Sidebar */
+.catalog-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-4);
+    margin-bottom: var(--space-6);
+}
+
+.catalog-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+    align-items: start;
+}
+
+@media (min-width: 960px) {
+    .catalog-layout {
+        grid-template-columns: 280px 1fr;
+    }
+
+    .filter-sidebar {
+        position: sticky;
+        top: 76px;
+    }
+}
+
+.deal-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: var(--space-4);
+}
+
+.site-footer {
+    border-top: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+    padding: var(--space-4) 0;
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+    text-align: center;
+}

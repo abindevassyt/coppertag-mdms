@@ -1,0 +1,38 @@
+{% load static %}
+<header class="site-header">
+    <div class="container navbar">
+        <a href="/deals/" class="navbar__brand">
+            <img src="{% static 'img/coppertag-mark.svg' %}" alt="" width="26" height="26" class="navbar__logo">
+            <span>CopperTag</span>
+        </a>
+
+        <input type="checkbox" id="nav-drawer-toggle" class="nav-drawer-checkbox" aria-label="Toggle navigation menu">
+        <label for="nav-drawer-toggle" class="nav-drawer-label" aria-hidden="true">&#9776; Menu</label>
+
+        <nav class="navbar__nav" aria-label="Main navigation">
+            <ul class="navbar__links">
+                <li><a href="/deals/" class="nav-link">Deals</a></li>
+                <li><a href="/deals/compare/" class="nav-link">Compare</a></li>
+                {% if user.is_authenticated %}
+                    {% if user.role == "CUSTOMER" %}
+                        <li><a href="/deals/my-claims/" class="nav-link">My Vouchers</a></li>
+                        <li><a href="/deals/bookmarks/" class="nav-link">Saved</a></li>
+                    {% elif user.role == "MERCHANT" %}
+                        <li><a href="/merchant/" class="nav-link">Merchant Portal</a></li>
+                    {% elif user.role == "ADMIN" or user.is_superuser %}
+                        <li><a href="/moderation/" class="nav-link">Moderation</a></li>
+                    {% endif %}
+                    <li>
+                        <form method="post" action="{% url 'accounts:logout' %}" class="inline-form">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn--ghost btn--sm">Sign Out</button>
+                        </form>
+                    </li>
+                {% else %}
+                    <li><a href="{% url 'accounts:login' %}" class="nav-link">Sign In</a></li>
+                    <li><a href="{% url 'accounts:register_customer' %}" class="btn btn--accent btn--sm">Join Free</a></li>
+                {% endif %}
+            </ul>
+        </nav>
+    </div>
+</header>

@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+
+{% block title %}Discover Deals — MDMS{% endblock %}
+
+{% block content %}
+<div class="catalog-header">
+    <div>
+        <h1 class="page-title">Active Merchant Deals</h1>
+        <p class="muted-text">Discover verified local offers, compare up to 4 deals side-by-side, and claim printable vouchers.</p>
+    </div>
+    {% if compare_ids %}
+    <a href="{% url 'deals:compare' %}" class="btn btn--accent">
+        Compare Tray ({{ compare_ids|length }}/4)
+    </a>
+    {% endif %}
+</div>
+
+<div class="catalog-layout">
+    <aside class="filter-sidebar card" aria-label="Filter deals">
+        <form method="get" action="{% url 'deals:catalog' %}" class="stack-form">
+            <div class="form-group">
+                <label for="id_q">Keyword Search</label>
+                <input type="search" id="id_q" name="q" value="{{ filters.q }}" placeholder="Search deals or merchants...">
+            </div>
+
+            <details open class="filter-accordion">
+                <summary>Category</summary>
+                <div class="filter-accordion__body">
+                    <select name="category" aria-label="Category">
+                        <option value="">All Categories</option>
+                        {% for cat in categories %}
+                        <option value="{{ cat.slug }}" {% if filters.category == cat.slug %}selected{% endif %}>{{ cat.name }}</option>
+                            {% for sub in cat.children.all %}
+                            <option value="{{ sub.slug }}" {% if filters.category == sub.slug %}selected{% endif %}>&nbsp;&nbsp;&mdash; {{ sub.name }}</option>
+                            {% endfor %}
+                        {% endfor %}
+                    </select>
+                </div>
+            </details>
+
+            <details open class="filter-accordion">
+                <summary>City</summary>
+                <div class="filter-accordion__body">
+                    <select name="city" aria-label="City">
+                        <option value="">All Cities</option>
+                        {% for c in cities %}
+                        <option value="{{ c }}" {% if filters.city|lower == c|lower %}selected{% endif %}>{{ c }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </details>
+
+            <details open class="filter-accordion">
+                <summary>Discount &amp; Price</summary>
+                <div class="filter-accordion__body stack-form">
+                    <div class="form-group">
+                        <label for="id_min_discount">Minimum Discount (%)</label>
+                        <input type="number" id="id_min_discount" name="min_discount" min="0" max="99" value="{{ filters.min_discount }}" placeholder="e.g. 25">
+                    </div>
+                    <div class="form-group">
+                        <label for="id_max_price">Max Price (&#8377;)</label>
+                        <input type="number" id="id_max_price" name="max_price" min="0" step="1" value="{{ filters.max_price }}" placeholder="e.g. 2500">
+                    </div>
+                </div>
+            </details>
+
+            <details open class="filter-accordion">
+                <summary>Sort By</summary>
+                <div class="filter-accordion__body">
+                    <select name="sort" aria-label="Sort order">
+                        <option value="newest" {% if filters.sort == "newest" %}selected{% endif %}>Newest &amp; Featured</option>
+                        <option value="lowest_price" {% if filters.sort == "lowest_price" %}selected{% endif %}>Lowest Price</option>
+                        <option value="highest_savings" {% if filters.sort == "highest_savings" %}selected{% endif %}>Highest Discount %</option>
+                        {% if filters.q %}
+                        <option value="relevance" {% if filters.sort == "relevance" %}selected{% endif %}>Search Relevance</option>
+                        {% endif %}
+                    </select>
+                </div>
+            </details>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn--primary">Apply Filters</button>
+                <a href="{% url 'deals:catalog' %}" class="btn btn--ghost">Reset</a>
+            </div>
+        </form>
+    </aside>
+
+    <section class="catalog-results">
+        {% if deals %}
+        <div class="deal-grid">
+            {% for deal in deals %}
+                {% include "partials/deal_card.html" %}
+            {% endfor %}
+        </div>
+        {% include "partials/pagination.html" %}
+        {% else %}
+        <div class="card empty-state">
+            <h2>No deals match your filters</h2>
+            <p class="muted-text">Try broadening your keyword search or resetting the price and discount filters.</p>
+            <a href="{% url 'deals:catalog' %}" class="btn btn--primary">View All Deals</a>
+        </div>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

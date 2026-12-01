@@ -1,0 +1,8 @@
+Hello {{ customer.full_name|default:customer.email }},
+
+Here are this week's top verified deals on MDMS:
+
+{% for deal in deals %}- {{ deal.title }} ({{ deal.discount_pct }}% OFF — ₹{{ deal.deal_price }}, was ₹{{ deal.original_price }}) by {{ deal.merchant.business_name }} ({{ deal.merchant.city }})
+{% endfor %}
+
+Visit MDMS to compare and claim your printable vouchers!

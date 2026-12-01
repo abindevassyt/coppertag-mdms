@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}My Claimed Vouchers — MDMS{% endblock %}
+
+{% block content %}
+<h1 class="page-title">My Claimed Vouchers</h1>
+
+{% if redemptions %}
+<div class="card table-responsive">
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Voucher Code</th>
+                <th>Deal</th>
+                <th>Merchant</th>
+                <th>Deal Price</th>
+                <th>Status</th>
+                <th>Claimed At</th>
+                <th>Printable</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for r in redemptions %}
+            <tr>
+                <td><code>{{ r.voucher_code }}</code></td>
+                <td><a href="{% url 'deals:detail' r.deal.slug %}">{{ r.deal.title }}</a></td>
+                <td>{{ r.deal.merchant.business_name }}</td>
+                <td class="num-tabular">&#8377;{{ r.deal.deal_price }}</td>
+                <td><span class="badge badge--status-{{ r.status|lower }}">{{ r.get_status_display }}</span></td>
+                <td>{{ r.claimed_at|date:"M d, Y H:i" }}</td>
+                <td><a href="{% url 'deals:voucher_detail' r.voucher_code %}" class="btn btn--primary btn--xs">Open Voucher</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% include "partials/pagination.html" %}
+{% else %}
+<div class="card empty-state">
+    <p class="muted-text">You haven't claimed any deals yet.</p>
+    <a href="{% url 'deals:catalog' %}" class="btn btn--primary">Explore Deals</a>
+</div>
+{% endif %}
+{% endblock %}

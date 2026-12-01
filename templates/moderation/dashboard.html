@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}Merchant Verification Queue — MDMS{% endblock %}
+
+{% block content %}
+{% include "moderation/_tabs.html" %}
+
+<section class="card">
+    <h2 class="section-heading">Pending Merchant Verifications</h2>
+    {% if pending_merchants %}
+    <div class="table-responsive">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Business Name</th>
+                    <th>City</th>
+                    <th>Owner Email</th>
+                    <th>Submitted</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for m in pending_merchants %}
+                <tr>
+                    <td>
+                        <strong>{{ m.business_name }}</strong>
+                        {% if m.rejection_reason %}
+                        <br><small class="muted-text">Last reason: {{ m.rejection_reason }}</small>
+                        {% endif %}
+                    </td>
+                    <td>{{ m.city }}</td>
+                    <td>{{ m.user.email }}</td>
+                    <td>{{ m.created_at|date:"M d, Y" }}</td>
+                    <td>
+                        <form method="post" action="{% url 'moderation:merchant_approve' m.pk %}" class="inline-form">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn--success btn--xs">Approve</button>
+                        </form>
+                        <details class="inline-details">
+                            <summary class="btn btn--ghost btn--xs">Reject</summary>
+                            <form method="post" action="{% url 'moderation:merchant_reject' m.pk %}" class="stack-form">
+                                {% csrf_token %}
+                                <input type="text" name="reason" required placeholder="Reason for rejection...">
+                                <button type="submit" class="btn btn--accent btn--xs">Confirm Reject</button>
+                            </form>
+                        </details>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p class="muted-text">No merchants pending verification.</p>
+    {% endif %}
+</section>
+{% endblock %}

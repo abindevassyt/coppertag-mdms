@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block title %}Compare Deals — MDMS{% endblock %}
+
+{% block content %}
+<div class="section-header">
+    <div>
+        <h1 class="page-title">Side-by-Side Deal Comparison</h1>
+        <p class="muted-text">Compare up to 4 selected deals across pricing, savings, and redemption terms.</p>
+    </div>
+    {% if compare_deals %}
+    <form method="post" action="{% url 'deals:compare_clear' %}" class="inline-form">
+        {% csrf_token %}
+        <button type="submit" class="btn btn--ghost btn--sm">Clear Tray</button>
+    </form>
+    {% endif %}
+</div>
+
+{% if compare_deals %}
+<div class="card table-responsive">
+    <table class="data-table compare-table">
+        <thead>
+            <tr>
+                <th>Attribute</th>
+                {% for deal in compare_deals %}
+                <th>
+                    <a href="{% url 'deals:detail' deal.slug %}">{{ deal.title }}</a>
+                    <form method="post" action="{% url 'deals:compare_remove' deal.pk %}" class="inline-form">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn--ghost btn--xs">Remove</button>
+                    </form>
+                </th>
+                {% endfor %}
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <th>Merchant</th>
+                {% for deal in compare_deals %}
+                <td>{{ deal.merchant.business_name }} ({{ deal.merchant.city }})</td>
+                {% endfor %}
+            </tr>
+            <tr>
+                <th>Category</th>
+                {% for deal in compare_deals %}
+                <td>{{ deal.category.name }}</td>
+                {% endfor %}
+            </tr>
+            <tr>
+                <th>Original Price</th>
+                {% for deal in compare_deals %}
+                <td class="num-tabular strike-price">&#8377;{{ deal.original_price }}</td>
+                {% endfor %}
+            </tr>
+            <tr>
+                <th>Deal Price</th>
+                {% for deal in compare_deals %}
+                <td class="num-tabular deal-price">&#8377;{{ deal.deal_price }}</td>
+                {% endfor %}
+            </tr>
+            <tr>
+                <th>Savings</th>
+                {% for deal in compare_deals %}
+                <td class="num-tabular"><span class="badge badge--accent">{{ deal.discount_pct }}% OFF</span> (&#8377;{{ deal.savings_amount }})</td>
+                {% endfor %}
+            </tr>
+            <tr>
+                <th>Valid Until</th>
+                {% for deal in compare_deals %}
+                <td>{{ deal.end_at|date:"M d, Y" }}</td>
+                {% endfor %}
+            </tr>
+            <tr>
+                <th>Redemption Terms</th>
+                {% for deal in compare_deals %}
+                <td>{{ deal.terms|default:"Standard merchant terms apply." }}</td>
+                {% endfor %}
+            </tr>
+            <tr>
+                <th>Action</th>
+                {% for deal in compare_deals %}
+                <td><a href="{% url 'deals:detail' deal.slug %}" class="btn btn--primary btn--sm">View &amp; Claim</a></td>
+                {% endfor %}
+            </tr>
+        </tbody>
+    </table>
+</div>
+{% else %}
+<div class="card empty-state">
+    <h2>Your comparison tray is empty</h2>
+    <p class="muted-text">Add up to 4 deals from the catalog to compare them side-by-side.</p>
+    <a href="{% url 'deals:catalog' %}" class="btn btn--primary">Browse Deals</a>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Customer Registration — MDMS{% endblock %}
+
+{% block content %}
+<section class="auth-panel card">
+    <h1 class="page-title">Create Customer Account</h1>
+    <form method="post" class="stack-form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn--accent">Create Account</button>
+    </form>
+    <p class="auth-links">Already have an account? <a href="{% url 'accounts:login' %}">Sign In</a></p>
+</section>
+{% endblock %}

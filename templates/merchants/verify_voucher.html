@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Verify Voucher — MDMS{% endblock %}
+
+{% block content %}
+{% include "merchants/_tabs.html" %}
+
+<section class="card form-panel">
+    <h2 class="section-heading">Verify Customer Voucher</h2>
+    <p class="muted-text">Enter the customer's unique voucher code to validate and mark it redeemed.</p>
+    <form method="post" class="stack-form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn--accent">Verify &amp; Mark Redeemed</button>
+    </form>
+</section>
+
+<section class="card">
+    <h2 class="section-heading">Recent Verified Redemptions</h2>
+    {% if recent_redemptions %}
+    <div class="table-responsive">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Voucher Code</th>
+                    <th>Deal</th>
+                    <th>Customer</th>
+                    <th>Redeemed At</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for r in recent_redemptions %}
+                <tr>
+                    <td><code>{{ r.voucher_code }}</code></td>
+                    <td>{{ r.deal.title }}</td>
+                    <td>{{ r.customer.email }}</td>
+                    <td>{{ r.redeemed_at|date:"M d, Y H:i" }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p class="muted-text">No redemptions verified yet.</p>
+    {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Category Management — MDMS{% endblock %}
+
+{% block content %}
+{% include "moderation/_tabs.html" %}
+
+<section class="card">
+    <div class="section-header">
+        <h2 class="section-heading">Deal Categories</h2>
+        <a href="{% url 'moderation:category_create' %}" class="btn btn--accent btn--sm">+ New Category</a>
+    </div>
+
+    {% if categories %}
+    <div class="table-responsive">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Slug</th>
+                    <th>Parent</th>
+                    <th>Order</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for cat in categories %}
+                <tr>
+                    <td><strong>{{ cat.name }}</strong></td>
+                    <td><code>{{ cat.slug }}</code></td>
+                    <td>{{ cat.parent.name|default:"—" }}</td>
+                    <td class="num-tabular">{{ cat.display_order }}</td>
+                    <td>
+                        <a href="{% url 'moderation:category_edit' cat.pk %}" class="btn btn--ghost btn--xs">Edit</a>
+                        <form method="post" action="{% url 'moderation:category_delete' cat.pk %}" class="inline-form">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn--ghost btn--xs">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p class="muted-text">No categories defined.</p>
+    {% endif %}
+</section>
+{% endblock %}

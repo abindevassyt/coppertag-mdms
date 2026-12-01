@@ -1,0 +1,8 @@
+<h1 class="page-title">Platform Moderation &amp; Governance</h1>
+
+<nav class="server-tabs" aria-label="Moderation sections">
+    <a href="{% url 'moderation:dashboard' %}" class="server-tab {% if active_tab == 'merchants' %}server-tab--active{% endif %}">Merchant Queue</a>
+    <a href="{% url 'moderation:deal_queue' %}" class="server-tab {% if active_tab == 'deals' %}server-tab--active{% endif %}">Deal Queue</a>
+    <a href="{% url 'moderation:categories' %}" class="server-tab {% if active_tab == 'categories' %}server-tab--active{% endif %}">Categories</a>
+    <a href="{% url 'moderation:logs' %}" class="server-tab {% if active_tab == 'logs' %}server-tab--active{% endif %}">Activity Logs</a>
+</nav>

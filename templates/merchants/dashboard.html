@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}Merchant Dashboard — MDMS{% endblock %}
+
+{% block content %}
+{% include "merchants/_tabs.html" %}
+
+<section class="card">
+    <div class="section-header">
+        <h2 class="section-heading">Campaign Performance Summary</h2>
+        {% if profile.is_verified %}
+        <a href="{% url 'merchants:deal_create' %}" class="btn btn--accent btn--sm">+ Create Deal</a>
+        {% endif %}
+    </div>
+
+    {% if deals %}
+    <div class="table-responsive">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Deal</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Status</th>
+                    <th>Views</th>
+                    <th>Claims</th>
+                    <th>Redeemed</th>
+                    <th>Remaining Quota</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for deal in deals %}
+                <tr>
+                    <td>
+                        <strong>{{ deal.title }}</strong><br>
+                        <small class="muted-text">Ends {{ deal.end_at|date:"M d, Y H:i" }}</small>
+                    </td>
+                    <td>{{ deal.category.name }}</td>
+                    <td class="num-tabular">
+                        <strong>&#8377;{{ deal.deal_price }}</strong>
+                        <small class="strike-price">&#8377;{{ deal.original_price }}</small>
+                        <span class="badge badge--accent">{{ deal.discount_pct }}% OFF</span>
+                    </td>
+                    <td><span class="badge badge--status-{{ deal.status|lower }}">{{ deal.get_status_display }}</span></td>
+                    <td class="num-tabular">{{ deal.views_count }}</td>
+                    <td class="num-tabular">{{ deal.claims_count }}</td>
+                    <td class="num-tabular">{{ deal.redeemed_count }}</td>
+                    <td class="num-tabular">
+                        {% if deal.remaining_quota is None %}Unlimited{% else %}{{ deal.remaining_quota }}{% endif %}
+                    </td>
+                    <td class="actions-cell">
+                        <a href="{% url 'merchants:deal_edit' deal.pk %}" class="btn btn--ghost btn--xs">Edit</a>
+                        {% if deal.status == "ACTIVE" or deal.status == "PAUSED" %}
+                        <form method="post" action="{% url 'merchants:deal_toggle_pause' deal.pk %}" class="inline-form">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn--ghost btn--xs">
+                                {% if deal.status == "ACTIVE" %}Pause{% else %}Resume{% endif %}
+                            </button>
+                        </form>
+                        {% endif %}
+                        <form method="post" action="{% url 'merchants:deal_duplicate' deal.pk %}" class="inline-form">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn--ghost btn--xs">Duplicate</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p class="muted-text">You have not created any deal campaigns yet.</p>
+    {% endif %}
+</section>
+{% endblock %}

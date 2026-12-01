@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}{{ form_title }} — MDMS{% endblock %}
+
+{% block content %}
+{% include "moderation/_tabs.html" %}
+
+<section class="card form-panel">
+    <h2 class="section-heading">{{ form_title }}</h2>
+    <form method="post" class="stack-form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div class="form-actions">
+            <button type="submit" class="btn btn--primary">Save Category</button>
+            <a href="{% url 'moderation:categories' %}" class="btn btn--ghost">Cancel</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

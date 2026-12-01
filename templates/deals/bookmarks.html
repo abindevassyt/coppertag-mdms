@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Saved Bookmarks — MDMS{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Saved Deals</h1>
+
+{% if bookmarks %}
+<div class="deal-grid">
+    {% for bm in bookmarks %}
+        {% with deal=bm.deal %}
+            {% include "partials/deal_card.html" %}
+        {% endwith %}
+    {% endfor %}
+</div>
+{% include "partials/pagination.html" %}
+{% else %}
+<div class="card empty-state">
+    <p class="muted-text">You have no bookmarked deals yet.</p>
+    <a href="{% url 'deals:catalog' %}" class="btn btn--primary">Browse Deals</a>
+</div>
+{% endif %}
+{% endblock %}

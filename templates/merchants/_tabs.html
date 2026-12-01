@@ -1,0 +1,32 @@
+<div class="merchant-header">
+    <div class="merchant-identity">
+        {% if profile.display_logo_url %}
+        <img src="{{ profile.display_logo_url }}" alt="{{ profile.business_name }} logo" class="merchant-logo">
+        {% endif %}
+        <div>
+            <h1 class="page-title">{{ profile.business_name }}</h1>
+            <p class="muted-text">
+                {{ profile.city }} &bull;
+                {% if profile.is_verified %}
+                <span class="badge badge--success">Verified Merchant</span>
+                {% else %}
+                <span class="badge badge--warning">Pending Verification</span>
+                {% endif %}
+            </p>
+        </div>
+    </div>
+</div>
+
+{% if not profile.is_verified %}
+<div class="alert alert--warning">
+    Your merchant storefront is currently awaiting administrator verification. You can update your profile now; deal publishing and voucher verification unlock once approved.
+</div>
+{% endif %}
+
+<nav class="server-tabs" aria-label="Merchant portal sections">
+    <a href="{% url 'merchants:dashboard' %}" class="server-tab {% if active_tab == 'overview' %}server-tab--active{% endif %}">Campaigns</a>
+    <a href="{% url 'merchants:deal_create' %}" class="server-tab {% if active_tab == 'create' %}server-tab--active{% endif %}">+ New Deal</a>
+    <a href="{% url 'merchants:deal_bulk_import' %}" class="server-tab {% if active_tab == 'import' %}server-tab--active{% endif %}">CSV Bulk Import</a>
+    <a href="{% url 'merchants:verify_voucher' %}" class="server-tab {% if active_tab == 'verify' %}server-tab--active{% endif %}">Verify Voucher</a>
+    <a href="{% url 'merchants:profile' %}" class="server-tab {% if active_tab == 'profile' %}server-tab--active{% endif %}">Storefront Profile</a>
+</nav>

@@ -1,0 +1,46 @@
+<article class="deal-card card">
+    <div class="deal-card__badges">
+        <span class="badge badge--accent">{{ deal.discount_pct }}% OFF</span>
+        {% if deal.is_featured %}
+        <span class="badge badge--primary">Featured</span>
+        {% endif %}
+    </div>
+
+    <div class="deal-card__body">
+        <p class="deal-card__meta">
+            {{ deal.category.name }} &bull; {{ deal.merchant.city }}
+        </p>
+        <h3 class="deal-card__title">
+            <a href="{% url 'deals:detail' deal.slug %}">{{ deal.title }}</a>
+        </h3>
+        <p class="deal-card__merchant">
+            {{ deal.merchant.business_name }}
+            {% if deal.merchant.is_verified %}
+            <span class="badge badge--success badge--xs">Verified</span>
+            {% endif %}
+        </p>
+
+        <div class="deal-card__pricing">
+            <span class="deal-price num-tabular">&#8377;{{ deal.deal_price }}</span>
+            <span class="strike-price num-tabular">&#8377;{{ deal.original_price }}</span>
+            <span class="savings-text num-tabular">Save &#8377;{{ deal.savings_amount }}</span>
+        </div>
+    </div>
+
+    <div class="deal-card__actions">
+        <a href="{% url 'deals:detail' deal.slug %}" class="btn btn--primary btn--sm">View Deal</a>
+        {% if deal.pk in compare_ids %}
+        <form method="post" action="{% url 'deals:compare_remove' deal.pk %}" class="inline-form">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ request.get_full_path }}">
+            <button type="submit" class="btn btn--ghost btn--sm">In Compare &check;</button>
+        </form>
+        {% else %}
+        <form method="post" action="{% url 'deals:compare_add' deal.pk %}" class="inline-form">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ request.get_full_path }}">
+            <button type="submit" class="btn btn--ghost btn--sm">+ Compare</button>
+        </form>
+        {% endif %}
+    </div>
+</article>

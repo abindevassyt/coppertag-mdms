@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}Sign In — MDMS{% endblock %}
+
+{% block content %}
+<section class="auth-panel card">
+    <h1 class="page-title">Sign In to MDMS</h1>
+    <form method="post" class="stack-form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn--primary">Sign In</button>
+    </form>
+    <div class="auth-links">
+        <p><a href="{% url 'accounts:password_reset' %}">Forgot your password?</a></p>
+        <p>New shopper? <a href="{% url 'accounts:register_customer' %}">Create a Customer Account</a></p>
+        <p>Business owner? <a href="{% url 'accounts:register_merchant' %}">Register as a Merchant</a></p>
+    </div>
+</section>
+{% endblock %}

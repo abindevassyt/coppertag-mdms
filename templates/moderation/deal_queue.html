@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}Deal Approval Queue — MDMS{% endblock %}
+
+{% block content %}
+{% include "moderation/_tabs.html" %}
+
+<section class="card">
+    <div class="section-header">
+        <h2 class="section-heading">Deal Moderation Queue</h2>
+        <form method="get" class="inline-form">
+            <select name="status" aria-label="Filter by status">
+                <option value="PENDING" {% if status_filter == "PENDING" %}selected{% endif %}>Pending Review</option>
+                <option value="ACTIVE" {% if status_filter == "ACTIVE" %}selected{% endif %}>Active</option>
+                <option value="REJECTED" {% if status_filter == "REJECTED" %}selected{% endif %}>Rejected</option>
+                <option value="SUSPENDED" {% if status_filter == "SUSPENDED" %}selected{% endif %}>Suspended</option>
+                <option value="ALL" {% if status_filter == "ALL" %}selected{% endif %}>All Deals</option>
+            </select>
+            <button type="submit" class="btn btn--primary btn--sm">Filter</button>
+        </form>
+    </div>
+
+    {% if deals %}
+    <div class="table-responsive">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Deal</th>
+                    <th>Merchant</th>
+                    <th>Pricing</th>
+                    <th>Status</th>
+                    <th>Moderation Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for deal in deals %}
+                <tr>
+                    <td>
+                        <strong>{{ deal.title }}</strong><br>
+                        <small class="muted-text">{{ deal.category.name }}</small>
+                    </td>
+                    <td>{{ deal.merchant.business_name }}</td>
+                    <td class="num-tabular">
+                        &#8377;{{ deal.deal_price }} / <span class="strike-price">&#8377;{{ deal.original_price }}</span>
+                        ({{ deal.discount_pct }}% OFF)
+                    </td>
+                    <td>
+                        <span class="badge badge--status-{{ deal.status|lower }}">{{ deal.get_status_display }}</span>
+                        {% if deal.is_featured %}<span class="badge badge--primary">Featured</span>{% endif %}
+                    </td>
+                    <td>
+                        <form method="post" action="{% url 'moderation:deal_action' deal.pk %}" class="inline-form">
+                            {% csrf_token %}
+                            <input type="hidden" name="action" value="approve">
+                            <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                            <button type="submit" class="btn btn--success btn--xs">Approve</button>
+                        </form>
+                        <form method="post" action="{% url 'moderation:deal_action' deal.pk %}" class="inline-form">
+                            {% csrf_token %}
+                            <input type="hidden" name="action" value="toggle_featured">
+                            <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                            <button type="submit" class="btn btn--ghost btn--xs">Feature</button>
+                        </form>
+                        <details>
+                            <summary class="btn btn--ghost btn--xs">Reject / Suspend</summary>
+                            <form method="post" action="{% url 'moderation:deal_action' deal.pk %}" class="stack-form">
+                                {% csrf_token %}
+                                <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                                <select name="action">
+                                    <option value="reject">Reject</option>
+                                    <option value="suspend">Suspend</option>
+                                </select>
+                                <input type="text" name="reason" required placeholder="Mandatory reason...">
+                                <button type="submit" class="btn btn--accent btn--xs">Apply</button>
+                            </form>
+                        </details>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% include "partials/pagination.html" %}
+    {% else %}
+    <p class="muted-text">No deals found in this queue.</p>
+    {% endif %}
+</section>
+{% endblock %}

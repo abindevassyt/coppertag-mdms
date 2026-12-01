@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+
+{% block title %}{{ deal.title }} — MDMS{% endblock %}
+
+{% block content %}
+<nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="{% url 'deals:catalog' %}">Deals</a> &rsaquo;
+    <a href="{% url 'deals:catalog' %}?category={{ deal.category.slug }}">{{ deal.category.name }}</a> &rsaquo;
+    <span>{{ deal.title }}</span>
+</nav>
+
+<article class="card deal-detail">
+    <div class="deal-detail__header">
+        <div>
+            <span class="badge badge--accent">{{ deal.discount_pct }}% OFF</span>
+            {% if deal.merchant.is_verified %}
+            <span class="badge badge--success">Verified Merchant</span>
+            {% endif %}
+            <h1 class="page-title">{{ deal.title }}</h1>
+            <p class="muted-text">Offered by <strong>{{ deal.merchant.business_name }}</strong> &bull; {{ deal.merchant.city }}</p>
+        </div>
+        <div class="deal-detail__price-box">
+            <div class="deal-price deal-price--lg num-tabular">&#8377;{{ deal.deal_price }}</div>
+            <div class="strike-price num-tabular">&#8377;{{ deal.original_price }}</div>
+            <div class="savings-text num-tabular">You save &#8377;{{ deal.savings_amount }}</div>
+        </div>
+    </div>
+
+    <div class="deal-detail__body">
+        <h2 class="section-heading">Offer Details</h2>
+        <p>{{ deal.description|linebreaks }}</p>
+
+        {% if deal.terms %}
+        <h2 class="section-heading">Redemption Terms</h2>
+        <p>{{ deal.terms|linebreaks }}</p>
+        {% endif %}
+
+        <dl class="meta-list">
+            <dt>Valid Until</dt>
+            <dd>{{ deal.end_at|date:"M d, Y H:i" }}</dd>
+            <dt>Remaining Quota</dt>
+            <dd class="num-tabular">{% if deal.remaining_quota is None %}Unlimited{% else %}{{ deal.remaining_quota }} left{% endif %}</dd>
+            <dt>Limit Per User</dt>
+            <dd class="num-tabular">{{ deal.per_user_limit }}</dd>
+        </dl>
+    </div>
+
+    <div class="deal-detail__actions">
+        {% if user.is_authenticated and user.role == "CUSTOMER" %}
+            {% if user_redemption %}
+            <a href="{% url 'deals:voucher_detail' user_redemption.voucher_code %}" class="btn btn--success">View Your Voucher ({{ user_redemption.voucher_code }})</a>
+            {% elif deal.is_live %}
+            <form method="post" action="{% url 'deals:claim' deal.pk %}" class="inline-form">
+                {% csrf_token %}
+                <button type="submit" class="btn btn--accent">Claim Deal &amp; Get Voucher</button>
+            </form>
+            {% else %}
+            <span class="badge badge--warning">Offer Currently Unavailable</span>
+            {% endif %}
+
+            <form method="post" action="{% url 'deals:bookmark_toggle' deal.pk %}" class="inline-form">
+                {% csrf_token %}
+                <button type="submit" class="btn btn--ghost">
+                    {% if is_bookmarked %}Remove Bookmark{% else %}Save Deal{% endif %}
+                </button>
+            </form>
+        {% elif not user.is_authenticated %}
+            <a href="{% url 'accounts:login' %}?next={{ request.path }}" class="btn btn--accent">Sign In to Claim Deal</a>
+        {% endif %}
+
+        {% if deal.pk in compare_ids %}
+        <form method="post" action="{% url 'deals:compare_remove' deal.pk %}" class="inline-form">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ request.path }}">
+            <button type="submit" class="btn btn--ghost">Remove from Compare</button>
+        </form>
+        {% else %}
+        <form method="post" action="{% url 'deals:compare_add' deal.pk %}" class="inline-form">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ request.path }}">
+            <button type="submit" class="btn btn--ghost">+ Add to Compare</button>
+        </form>
+        {% endif %}
+    </div>
+</article>
+
+<section class="card" id="reviews">
+    <h2 class="section-heading">Verified Redeemer Reviews</h2>
+    {% if can_review %}
+    <form method="post" action="{% url 'deals:review_create' deal.pk %}" class="stack-form review-form">
+        {% csrf_token %}
+        <div class="form-group">
+            <label for="id_rating">Rating (1–5)</label>
+            <select id="id_rating" name="rating" required>
+                <option value="5">5 &mdash; Excellent</option>
+                <option value="4">4 &mdash; Very Good</option>
+                <option value="3">3 &mdash; Good</option>
+                <option value="2">2 &mdash; Fair</option>
+                <option value="1">1 &mdash; Poor</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="id_comment">Your Review</label>
+            <textarea id="id_comment" name="comment" rows="3" placeholder="Share your experience redeeming this deal..."></textarea>
+        </div>
+        <button type="submit" class="btn btn--primary btn--sm">Submit Review</button>
+    </form>
+    {% endif %}
+
+    {% if deal.reviews.all %}
+    <ul class="review-list">
+        {% for rev in deal.reviews.all %}
+        <li class="review-item">
+            <strong>{{ rev.rating }}/5</strong> by {{ rev.customer.full_name|default:rev.customer.email }}
+            <small class="muted-text">&bull; {{ rev.created_at|date:"M d, Y" }}</small>
+            {% if rev.comment %}<p>{{ rev.comment }}</p>{% endif %}
+        </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p class="muted-text">No verified reviews yet.</p>
+    {% endif %}
+</section>
+{% endblock %}

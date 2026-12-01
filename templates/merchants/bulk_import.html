@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}CSV Bulk Deal Import — MDMS{% endblock %}
+
+{% block content %}
+{% include "merchants/_tabs.html" %}
+
+<section class="card form-panel">
+    <h2 class="section-heading">Bulk Import Deals via CSV</h2>
+    <p class="muted-text">Upload a UTF-8 CSV file with headers: <code>title,category_slug,original_price,deal_price,start_at,end_at,description,terms,promo_code,max_redemptions,per_user_limit</code>.</p>
+    <form method="post" enctype="multipart/form-data" class="stack-form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn--primary">Upload &amp; Validate CSV</button>
+    </form>
+</section>
+
+{% if results %}
+<section class="card">
+    <h2 class="section-heading">Row-Level Import Feedback</h2>
+    <div class="table-responsive">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>CSV Row</th>
+                    <th>Title</th>
+                    <th>Status</th>
+                    <th>Feedback</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for r in results %}
+                <tr>
+                    <td class="num-tabular">{{ r.row }}</td>
+                    <td>{{ r.title }}</td>
+                    <td>
+                        {% if r.ok %}
+                        <span class="badge badge--success">Imported</span>
+                        {% else %}
+                        <span class="badge badge--status-rejected">Error</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ r.message }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endif %}
+{% endblock %}

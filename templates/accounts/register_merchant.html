@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Merchant Registration — MDMS{% endblock %}
+
+{% block content %}
+<section class="auth-panel card">
+    <h1 class="page-title">Register Your Business</h1>
+    <p class="muted-text">New merchant storefronts are reviewed by an administrator before deals go live.</p>
+    <form method="post" class="stack-form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn--primary">Submit Merchant Application</button>
+    </form>
+    <p class="auth-links">Already registered? <a href="{% url 'accounts:login' %}">Sign In</a></p>
+</section>
+{% endblock %}

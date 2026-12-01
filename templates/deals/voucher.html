@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Voucher {{ redemption.voucher_code }} — MDMS{% endblock %}
+
+{% block content %}
+<article class="card voucher-sheet">
+    <div class="voucher-sheet__header">
+        <div>
+            <p class="muted-text">MDMS OFFICIAL DEAL VOUCHER</p>
+            <h1 class="page-title">{{ redemption.deal.title }}</h1>
+            <p><strong>{{ redemption.deal.merchant.business_name }}</strong> &bull; {{ redemption.deal.merchant.city }}</p>
+        </div>
+        <div class="voucher-code-box">
+            <span class="muted-text">VOUCHER CODE</span>
+            <strong class="voucher-code">{{ redemption.voucher_code }}</strong>
+            <span class="badge badge--status-{{ redemption.status|lower }}">{{ redemption.get_status_display }}</span>
+        </div>
+    </div>
+
+    <div class="voucher-sheet__details">
+        <dl class="meta-list">
+            <dt>Customer</dt>
+            <dd>{{ redemption.customer.full_name|default:redemption.customer.email }} ({{ redemption.customer.email }})</dd>
+            <dt>Deal Price</dt>
+            <dd class="num-tabular">&#8377;{{ redemption.deal.deal_price }} (Original: &#8377;{{ redemption.deal.original_price }} &mdash; {{ redemption.deal.discount_pct }}% OFF)</dd>
+            <dt>Claimed On</dt>
+            <dd>{{ redemption.claimed_at|date:"M d, Y H:i" }}</dd>
+            <dt>Valid Until</dt>
+            <dd>{{ redemption.deal.end_at|date:"M d, Y H:i" }}</dd>
+            {% if redemption.deal.promo_code %}
+            <dt>Merchant Promo Code</dt>
+            <dd><code>{{ redemption.deal.promo_code }}</code></dd>
+            {% endif %}
+            {% if redemption.deal.terms %}
+            <dt>Terms &amp; Conditions</dt>
+            <dd>{{ redemption.deal.terms }}</dd>
+            {% endif %}
+        </dl>
+    </div>
+
+    <div class="voucher-sheet__footer no-print">
+        <p class="muted-text">Use your browser's Print command (Ctrl+P / Cmd+P) to print or save this voucher as PDF.</p>
+        <a href="{% url 'deals:my_claims' %}" class="btn btn--ghost">Back to My Vouchers</a>
+    </div>
+</article>
+{% endblock %}

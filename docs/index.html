@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="script-src 'none';">
+    <title>CopperTag — Zero-JavaScript Merchant Deal Management System</title>
+    <link rel="icon" type="image/svg+xml" href="assets/img/coppertag-mark.svg">
+    <link rel="stylesheet" href="assets/css/tokens.css">
+    <link rel="stylesheet" href="assets/css/layout.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container navbar">
+            <a href="#top" class="navbar__brand">
+                <img src="assets/img/coppertag-mark.svg" alt="" width="26" height="26" class="navbar__logo">
+                <span>CopperTag</span>
+            </a>
+
+            <input type="checkbox" id="nav-drawer-toggle" class="nav-drawer-checkbox" aria-label="Toggle navigation menu">
+            <label for="nav-drawer-toggle" class="nav-drawer-label" aria-hidden="true">&#9776; Menu</label>
+
+            <nav class="navbar__nav" aria-label="Main navigation">
+                <ul class="navbar__links">
+                    <li><a href="#catalog-preview" class="nav-link">Catalog Preview</a></li>
+                    <li><a href="#compare-preview" class="nav-link">Comparison Matrix</a></li>
+                    <li><a href="#architecture" class="nav-link">Zero-JS Architecture</a></li>
+                    <li><a href="https://github.com/abindevassyt/coppertag-mdms" class="btn btn--accent btn--sm">View on GitHub</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="top" class="container main-content">
+        <section class="card">
+            <div class="merchant-identity">
+                <img src="assets/img/coppertag-logo.png" alt="CopperTag Brand Logo" class="merchant-logo">
+                <div>
+                    <span class="badge badge--primary">Zero-JS &bull; Django 5 &bull; PostgreSQL 16</span>
+                    <h1 class="page-title">CopperTag &mdash; Merchant Deal Management System</h1>
+                    <p class="muted-text">A strictly zero-JavaScript, server-rendered promotional discovery, side-by-side deal comparison, and atomic voucher redemption platform.</p>
+                </div>
+            </div>
+            <div class="alert alert--info">
+                <strong>Static Preview Notice:</strong> GitHub Pages serves this Pure CSS3 static showcase. The full interactive CopperTag application (PostgreSQL full-text search, session comparison tray, atomic <code>select_for_update()</code> claims, and Celery tasks) runs via Django + Docker.
+            </div>
+        </section>
+
+        <section id="catalog-preview">
+            <div class="catalog-header">
+                <div>
+                    <h2 class="section-heading">Sample Editorial Deal Catalog</h2>
+                    <p class="muted-text">Rendered with the Pure CSS3 Design System (<code>#1E3A5F</code> Navy &amp; <code>#C2410C</code> Terracotta Copper, tabular numerals).</p>
+                </div>
+            </div>
+
+            <div class="catalog-layout">
+                <aside class="filter-sidebar card" aria-label="Filter preview">
+                    <details open class="filter-accordion">
+                        <summary>Categories</summary>
+                        <div class="filter-accordion__body">
+                            <p class="muted-text">Dining, Electronics, Apparel, Local Services</p>
+                        </div>
+                    </details>
+                    <details open class="filter-accordion">
+                        <summary>Zero-JS Controls</summary>
+                        <div class="filter-accordion__body">
+                            <p class="muted-text">Native <code>&lt;details&gt;</code> accordions, GET query filtering, and CSS checkbox-hack mobile drawer.</p>
+                        </div>
+                    </details>
+                </aside>
+
+                <div class="deal-grid">
+                    <article class="deal-card card">
+                        <div class="deal-card__badges">
+                            <span class="badge badge--accent">40% OFF</span>
+                            <span class="badge badge--primary">Featured</span>
+                        </div>
+                        <div class="deal-card__body">
+                            <p class="deal-card__meta">Fine Dining &bull; Bengaluru</p>
+                            <h3 class="deal-card__title">5-Course Chef Tasting Menu for Two</h3>
+                            <p class="deal-card__merchant">The Copper Kettle Bistro <span class="badge badge--success badge--xs">Verified</span></p>
+                            <div class="deal-card__pricing">
+                                <span class="deal-price num-tabular">&#8377;2400.00</span>
+                                <span class="strike-price num-tabular">&#8377;4000.00</span>
+                                <span class="savings-text num-tabular">Save &#8377;1600.00</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="deal-card card">
+                        <div class="deal-card__badges">
+                            <span class="badge badge--accent">40% OFF</span>
+                            <span class="badge badge--primary">Featured</span>
+                        </div>
+                        <div class="deal-card__body">
+                            <p class="deal-card__meta">Audio &amp; Gadgets &bull; Mumbai</p>
+                            <h3 class="deal-card__title">Wireless ANC Studio Headphones</h3>
+                            <p class="deal-card__merchant">SoundWave Electronics <span class="badge badge--success badge--xs">Verified</span></p>
+                            <div class="deal-card__pricing">
+                                <span class="deal-price num-tabular">&#8377;5399.00</span>
+                                <span class="strike-price num-tabular">&#8377;8999.00</span>
+                                <span class="savings-text num-tabular">Save &#8377;3600.00</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="deal-card card">
+                        <div class="deal-card__badges">
+                            <span class="badge badge--accent">45% OFF</span>
+                        </div>
+                        <div class="deal-card__body">
+                            <p class="deal-card__meta">Apparel &bull; Delhi</p>
+                            <h3 class="deal-card__title">Organic Cotton Chino Bundle (Pack of 2)</h3>
+                            <p class="deal-card__merchant">Urban Loom Apparel <span class="badge badge--success badge--xs">Verified</span></p>
+                            <div class="deal-card__pricing">
+                                <span class="deal-price num-tabular">&#8377;2199.00</span>
+                                <span class="strike-price num-tabular">&#8377;3998.00</span>
+                                <span class="savings-text num-tabular">Save &#8377;1799.00</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="compare-preview" class="card">
+            <h2 class="section-heading">Side-by-Side Comparison Matrix</h2>
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Attribute</th>
+                            <th>Chef Tasting Menu</th>
+                            <th>ANC Studio Headphones</th>
+                            <th>Cotton Chino Bundle</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th>Merchant</th>
+                            <td>The Copper Kettle Bistro (Bengaluru)</td>
+                            <td>SoundWave Electronics (Mumbai)</td>
+                            <td>Urban Loom Apparel (Delhi)</td>
+                        </tr>
+                        <tr>
+                            <th>Deal Price</th>
+                            <td class="num-tabular deal-price">&#8377;2400.00</td>
+                            <td class="num-tabular deal-price">&#8377;5399.00</td>
+                            <td class="num-tabular deal-price">&#8377;2199.00</td>
+                        </tr>
+                        <tr>
+                            <th>Savings</th>
+                            <td><span class="badge badge--accent">40% OFF</span></td>
+                            <td><span class="badge badge--accent">40% OFF</span></td>
+                            <td><span class="badge badge--accent">45% OFF</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="architecture" class="card">
+            <h2 class="section-heading">Security &amp; Architectural Guarantees</h2>
+            <dl class="meta-list">
+                <dt>CSP Policy</dt>
+                <dd><code>Content-Security-Policy: script-src 'none';</code></dd>
+                <dt>Atomic Claims</dt>
+                <dd><code>transaction.atomic()</code> + <code>select_for_update()</code> row locking</dd>
+                <dt>Database</dt>
+                <dd>PostgreSQL 16 (<code>SearchVectorField</code> GIN index + partial active-deal index)</dd>
+                <dt>Test Suite</dt>
+                <dd>22 passing <code>pytest-django</code> tests including concurrent claim race checks</dd>
+            </dl>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; 2026 CopperTag (MDMS) &mdash; Strictly Zero-JavaScript Platform</p>
+        </div>
+    </footer>
+</body>
+</html>
